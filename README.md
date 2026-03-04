@@ -1,151 +1,153 @@
-# pyresparser
+# 🧠 ParseForge – Intelligent Resume Parsing & Candidate Intelligence Engine
 
-```
-A simple resume parser used for extracting information from resumes
-```
+![Python](https://img.shields.io/badge/Python-3.8+-blue?style=flat-square&logo=python)
+![spaCy](https://img.shields.io/badge/spaCy-NLP-09A3D5?style=flat-square&logo=spacy)
+![NLTK](https://img.shields.io/badge/NLTK-NLP-yellow?style=flat-square)
+![Output](https://img.shields.io/badge/Output-JSON-lightgrey?style=flat-square&logo=json)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
-Built with ❤︎ and :coffee: by  [Omkar Pathak](https://github.com/OmkarPathak)
+ParseForge is an NLP-powered resume parsing system engineered to extract structured candidate intelligence from unstructured resume documents (PDF/DOCX). It converts raw resume text into clean, structured JSON outputs using Named Entity Recognition (NER), rule-based extraction, and NLP preprocessing pipelines.
+
+Designed for seamless integration into **Applicant Tracking Systems (ATS)**, recruitment automation platforms, and talent analytics workflows.
 
 ---
 
-[![GitHub stars](https://img.shields.io/github/stars/OmkarPathak/pyresparser.svg)](https://github.com/OmkarPathak/pyresparser/stargazers)
-[![PyPI](https://img.shields.io/pypi/v/pyresparser.svg)](https://pypi.org/project/pyresparser/)
-[![Downloads](https://pepy.tech/badge/pyresparser)](https://pepy.tech/project/pyresparser)
-[![GitHub](https://img.shields.io/github/license/omkarpathak/pyresparser.svg)](https://github.com/OmkarPathak/pyresparser/blob/master/LICENSE) ![PyPI - Python Version](https://img.shields.io/pypi/pyversions/Django.svg) [![Say Thanks!](https://img.shields.io/badge/Say%20Thanks-:D-1EAEDB.svg)](https://saythanks.io/to/omkarpathak27@gmail.com)
-[![Build Status](https://travis-ci.com/OmkarPathak/pyresparser.svg?branch=master)](https://travis-ci.com/OmkarPathak/pyresparser)
-[![codecov](https://codecov.io/gh/OmkarPathak/pyresparser/branch/master/graph/badge.svg)](https://codecov.io/gh/OmkarPathak/pyresparser)
+## ✨ Key Features
 
-# Features
+| Feature | Description |
+|---|---|
+| 👤 Name Extraction | Detects and extracts candidate full name |
+| 📧 Email & Phone | Regex-based contact detail extraction |
+| 🛠️ Skills Detection | Dictionary-based skill identification |
+| 🎓 Education | Extracts degree and college name |
+| 🏢 Work History | Extracts company names and designations |
+| ⏱️ Experience | Computes total years of professional experience |
+| 📄 Page Count | Detects document length |
+| 📦 JSON Export | ATS-ready structured output |
 
-- Extract name
-- Extract email
-- Extract mobile numbers
-- Extract skills
-- Extract total experience
-- Extract college name
-- Extract degree
-- Extract designation
-- Extract company names
+---
 
-# Installation
+## 🛠️ Tech Stack
 
-- You can install this package using
+| Layer | Technology |
+|---|---|
+| Language | Python |
+| NLP & NER | spaCy |
+| Text Processing | NLTK |
+| Pattern Matching | Regex-based extraction |
+| Document Parsing | PDF / DOCX text parsing |
+| Output Format | JSON serialization |
 
-```bash
-pip install pyresparser
+---
+
+## 🏗️ System Architecture
+
+```
+┌─────────────────────────────┐
+│      Document Ingestion     │  PDF / DOCX parsing & raw text extraction
+└────────────┬────────────────┘
+             ↓
+┌─────────────────────────────┐
+│     Text Preprocessing      │  Tokenization · Stopword removal · POS tagging
+└────────────┬────────────────┘
+             ↓
+┌─────────────────────────────┐
+│   Information Extraction    │  NER · Regex matching · Skill lookup · Experience logic
+└────────────┬────────────────┘
+             ↓
+┌─────────────────────────────┐
+│    Structured Output Layer  │  JSON formatting · ATS-ready schema · API-compatible output
+└─────────────────────────────┘
 ```
 
-- For NLP operations we use spacy and nltk. Install them using below commands:
+---
 
+## 🚀 Getting Started
+
+### 1. Clone the repository
 ```bash
-# spaCy
+git clone <your-repository-link>
+cd <repository-name>
+```
+
+### 2. Install dependencies
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Install NLP resources
+```bash
+# spaCy language model
 python -m spacy download en_core_web_sm
 
-# nltk
+# NLTK resources
 python -m nltk.downloader words
 python -m nltk.downloader stopwords
 ```
 
-# Documentation
+---
 
-Official documentation is available at: https://www.omkarpathak.in/pyresparser/
+## 💻 Usage
 
-# Supported File Formats
-
-- PDF and DOCx files are supported on all Operating Systems
-- If you want to extract DOC files you can install [textract](https://textract.readthedocs.io/en/stable/installation.html) for your OS (Linux, MacOS)
-- Note: You just have to install textract (and nothing else) and doc files will get parsed easily
-
-# Usage
-
-- Import it in your Python project
-
+### Python Integration
 ```python
-from pyresparser import ResumeParser
-data = ResumeParser('/path/to/resume/file').get_extracted_data()
+from parseforge import ResumeParser
+
+data = ResumeParser('path/to/resume.pdf').get_extracted_data()
+print(data)
 ```
 
-# CLI
-
-For running the resume extractor you can also use the `cli` provided
-
+### CLI Usage
 ```bash
-usage: pyresparser [-h] [-f FILE] [-d DIRECTORY] [-r REMOTEFILE]
-                   [-re CUSTOM_REGEX] [-sf SKILLSFILE] [-e EXPORT_FORMAT]
+usage: parseforge [-h] [-f FILE] [-d DIRECTORY] [-e EXPORT_FORMAT]
 
 optional arguments:
-  -h, --help            show this help message and exit
-  -f FILE, --file FILE  resume file to be extracted
-  -d DIRECTORY, --directory DIRECTORY
-                        directory containing all the resumes to be extracted
-  -r REMOTEFILE, --remotefile REMOTEFILE
-                        remote path for resume file to be extracted
-  -re CUSTOM_REGEX, --custom-regex CUSTOM_REGEX
-                        custom regex for parsing mobile numbers
-  -sf SKILLSFILE, --skillsfile SKILLSFILE
-                        custom skills CSV file against which skills are
-                        searched for
-  -e EXPORT_FORMAT, --export-format EXPORT_FORMAT
-                        the information export format (json)
+  -f FILE            Resume file to extract
+  -d DIRECTORY       Directory containing resumes
+  -e EXPORT_FORMAT   Export format (json)
 ```
 
-# Notes:
+---
 
-- If you are running the app on windows, then you can only extract .docs and .pdf files
+## 📦 Sample Output
 
-# Result
-
-The module would return a list of dictionary objects with result as follows:
-
-```
-[
-  {
-    'college_name': ['Marathwada Mitra Mandal’s College of Engineering'],
-    'company_names': None,
-    'degree': ['B.E. IN COMPUTER ENGINEERING'],
-    'designation': ['Manager',
-                    'TECHNICAL CONTENT WRITER',
-                    'DATA ENGINEER'],
-    'email': 'omkarpathak27@gmail.com',
-    'mobile_number': '8087996634',
-    'name': 'Omkar Pathak',
-    'no_of_pages': 3,
-    'skills': ['Operating systems',
-              'Linux',
-              'Github',
-              'Testing',
-              'Content',
-              'Automation',
-              'Python',
-              'Css',
-              'Website',
-              'Django',
-              'Opencv',
-              'Programming',
-              'C',
-              ...],
-    'total_experience': 1.83
-  }
-]
+```json
+{
+  "name": "John Doe",
+  "email": "johndoe@gmail.com",
+  "mobile_number": "9876543210",
+  "degree": ["B.Tech in Computer Science"],
+  "skills": ["Python", "Machine Learning", "SQL"],
+  "designation": ["Data Analyst"],
+  "company_names": ["ABC Corp"],
+  "total_experience": 2.5
+}
 ```
 
-# References that helped me get here
+---
 
-- Some of the core concepts behind the algorithm have been taken from [https://github.com/divapriya/Language_Processing](https://github.com/divapriya/Language_Processing) which has been summed up in this blog [https://medium.com/@divalicious.priya/information-extraction-from-cv-acec216c3f48](https://medium.com/@divalicious.priya/information-extraction-from-cv-acec216c3f48). Thanks to Priya for sharing this concept
+## 🎯 Applications
 
-- [https://www.kaggle.com/nirant/hitchhiker-s-guide-to-nlp-in-spacy](https://www.kaggle.com/nirant/hitchhiker-s-guide-to-nlp-in-spacy)
+- 📋 Automated Resume Screening
+- 🗂️ Applicant Tracking Systems (ATS)
+- 📊 Talent Intelligence Platforms
+- 🤖 HR Automation Pipelines
+- 🔍 Candidate Shortlisting Engines
 
-- [https://www.analyticsvidhya.com/blog/2017/04/natural-language-processing-made-easy-using-spacy-%E2%80%8Bin-python/](https://www.analyticsvidhya.com/blog/2017/04/natural-language-processing-made-easy-using-spacy-%E2%80%8Bin-python/)
+---
 
-- **Special thanks** to dataturks for their [annotated dataset](https://dataturks.com/blog/named-entity-recognition-in-resumes.php)
+## 🔮 Future Enhancements
 
-# Donation
+- [ ] BERT-based skill extraction
+- [ ] Experience timeline inference
+- [ ] Resume scoring & ranking engine
+- [ ] FastAPI deployment
+- [ ] Docker containerization
+- [ ] Recruiter dashboard integration
 
-If you have found my softwares to be of any use to you, do consider helping me pay my internet bills. This would encourage me to create many such softwares :smile:
+---
 
-| PayPal | <a href="https://paypal.me/omkarpathak27" target="_blank"><img src="https://www.paypalobjects.com/webstatic/mktg/logo/AM_mc_vs_dc_ae.jpg" alt="Donate via PayPal!" title="Donate via PayPal!" /></a> |
-|:-------------------------------------------:|:-------------------------------------------------------------:|
-| ₹ (INR)  | <a href="https://www.instamojo.com/@omkarpathak27/" target="_blank"><img src="https://www.soldermall.com/images/pic-online-payment.jpg" alt="Donate via Instamojo" title="Donate via instamojo" /></a> |
+## 👤 Author
 
-# Stargazer over time
-[![Stargazers over time](https://starchart.cc/OmkarPathak/pyresparser.svg)](https://starchart.cc/OmkarPathak/pyresparser)
+**Swayam Suresh Tripathy**  
+*Machine Learning Engineer*
